@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finanças da Carla</title>
+  <meta name="theme-color" content="#1f6f5c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Finanças">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <button class="mes-nav" id="mesAnterior" aria-label="Mês anterior">‹</button>
+    <h1 id="mesTitulo">—</h1>
+    <button class="mes-nav" id="mesProximo" aria-label="Próximo mês">›</button>
+  </header>
+  <div id="statusRede" class="status-rede" hidden>Sem internet: tudo fica salvo e sincroniza depois.</div>
+
+  <!-- Login (só aparece quando o Firebase está configurado) -->
+  <section id="telaLogin" class="tela" hidden>
+    <h2>Entrar</h2>
+    <form id="formLogin" class="cartao">
+      <label>E-mail <input type="email" name="email" required autocomplete="username"></label>
+      <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+      <button type="submit" class="botao-principal">Entrar</button>
+      <p id="erroLogin" class="erro"></p>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <!-- RESUMO -->
+    <section id="tela-resumo" class="tela">
+      <div class="grade-resumo">
+        <div class="cartao bloco entrada"><span>Entradas</span><strong id="rEntradas">R$ 0,00</strong></div>
+        <div class="cartao bloco saida"><span>Já pago</span><strong id="rPago">R$ 0,00</strong></div>
+        <div class="cartao bloco pendente"><span>Falta pagar</span><strong id="rPendente">R$ 0,00</strong></div>
+        <div class="cartao bloco saldo"><span>Saldo agora</span><strong id="rSaldo">R$ 0,00</strong></div>
+      </div>
+      <div class="cartao">
+        <p class="linha-previsto">Saldo previsto no fim do mês: <strong id="rPrevisto">R$ 0,00</strong></p>
+      </div>
+      <h2>Gastos por tipo</h2>
+      <div class="cartao" id="porCategoria"></div>
+      <h2>Próximos vencimentos</h2>
+      <div class="cartao" id="proximos"></div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section id="tela-lista" class="tela" hidden>
+      <div class="filtros" id="filtros">
+        <button data-filtro="todos" class="ativo">Todos</button>
+        <button data-filtro="entrada">Entradas</button>
+        <button data-filtro="pix">Pix</button>
+        <button data-filtro="fatura">Faturas</button>
+        <button data-filtro="conta">Contas</button>
+        <button data-filtro="gasto">Gastos</button>
+        <button data-filtro="pendente">Pendentes</button>
+      </div>
+      <ul id="lista" class="lista"></ul>
+    </section>
+
+    <!-- NOVO / EDITAR -->
+    <section id="tela-novo" class="tela" hidden>
+      <h2 id="tituloForm">Novo lançamento</h2>
+      <form id="formLanc" class="cartao">
+        <div class="tipos" role="radiogroup">
+          <label><input type="radio" name="categoria" value="entrada"> Entrada</label>
+          <label><input type="radio" name="categoria" value="pix" checked> Pix</label>
+          <label><input type="radio" name="categoria" value="fatura"> Fatura cartão</label>
+          <label><input type="radio" name="categoria" value="conta"> Conta do mês</label>
+          <label><input type="radio" name="categoria" value="gasto"> Gasto</label>
+        </div>
+        <label>Descrição <input name="descricao" required placeholder="Ex.: Telefone Claro" list="sugestoes"></label>
+        <datalist id="sugestoes"></datalist>
+        <label>Valor (R$) <input name="valor" inputmode="decimal" placeholder="0,00"></label>
+        <label>Data <input type="date" name="data" required></label>
+        <label>Forma de pagamento <input name="forma" placeholder="Ex.: Pix Bradesco Tia" list="formas"></label>
+        <datalist id="formas"></datalist>
+        <label class="check"><input type="checkbox" name="pago" checked> Já foi pago / recebido</label>
+        <label>Observação <input name="obs" placeholder="Opcional"></label>
+        <button type="submit" class="botao-principal">Salvar</button>
+        <button type="button" id="btnExcluir" class="botao-perigo" hidden>Excluir</button>
+        <button type="button" id="btnCancelar" class="botao-sec">Cancelar</button>
+      </form>
+    </section>
+
+    <!-- LEMBRETES -->
+    <section id="tela-lembretes" class="tela" hidden>
+      <form id="formLembrete" class="cartao linha-form">
+        <input name="texto" required placeholder="Ex.: Desbloquear cartão Bradesco">
+        <button type="submit" class="botao-principal">+</button>
+      </form>
+      <ul id="listaLembretes" class="lista"></ul>
+      <details class="cartao ajustes">
+        <summary>Ajustes</summary>
+        <p id="modoDados"></p>
+        <button type="button" id="btnExportar" class="botao-sec">Baixar cópia (JSON)</button>
+        <button type="button" id="btnSair" class="botao-sec" hidden>Sair da conta</button>
+      </details>
+    </section>
+  </main>
+
+  <nav class="abas" id="abas" hidden>
+    <button data-tela="resumo" class="ativo">Resumo</button>
+    <button data-tela="lista">Lançamentos</button>
+    <button data-tela="novo" class="mais">+</button>
+    <button data-tela="lembretes">Lembretes</button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
