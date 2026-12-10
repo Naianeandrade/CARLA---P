@@ -1,5 +1,5 @@
 // Service worker: guarda o app no aparelho para abrir sem internet.
-const VERSAO = "financas-carla-v1";
+const VERSAO = "financas-carla-v2";
 const ARQUIVOS = ["./", "index.html", "style.css", "app.js", "store.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

@@ -1,15 +1,10 @@
-// Configuração do Firebase.
-// Enquanto estiver null, o app funciona só neste aparelho (dados salvos no navegador).
-// Para sincronizar entre celular e notebook, cole aqui o objeto do console do Firebase:
-// Console > Configurações do projeto > Seus apps > App da Web > "firebaseConfig".
-export const firebaseConfig = null;
-/* Exemplo:
+// Configuração do Firebase do projeto CARLA---P.
+// Para usar só no aparelho (sem sincronizar), troque por: export const firebaseConfig = null;
 export const firebaseConfig = {
-  apiKey: "...",
-  authDomain: "seu-projeto.firebaseapp.com",
-  projectId: "seu-projeto",
-  storageBucket: "seu-projeto.appspot.com",
-  messagingSenderId: "...",
-  appId: "..."
+  apiKey: "AIzaSyD7ghqOs1VaBAEVLv83ZrRUyR-o-PQUPvA",
+  authDomain: "carla---p.firebaseapp.com",
+  projectId: "carla---p",
+  storageBucket: "carla---p.firebasestorage.app",
+  messagingSenderId: "1066184513017",
+  appId: "1:1066184513017:web:9b5a3db91680fc44489928"
 };
-*/
