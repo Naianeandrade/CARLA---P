@@ -1,6 +1,6 @@
 // Service worker: guarda o app no aparelho para abrir sem internet.
-const VERSAO = "financas-carla-v2";
-const ARQUIVOS = ["./", "index.html", "style.css", "app.js", "store.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
+const VERSAO = "financas-carla-v3";
+const ARQUIVOS = ["./", "index.html", "style.css", "app.js", "store.js", "config.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/carla.jpg"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(VERSAO).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
